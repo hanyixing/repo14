@@ -1,0 +1,27 @@
+# ===================================================================
+# 测试环境 (test)
+# 数据库连接参数全部来自环境变量，默认指向本地，便于 CI 注入
+# 关闭模板缓存，使用较小连接池
+# ===================================================================
+spring:
+  datasource:
+    name: my-blog-datasource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:my_blog_db}?useUnicode=true&characterEncoding=utf8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 8
+      auto-commit: true
+      idle-timeout: 30000
+      pool-name: hikariCP-test
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+  thymeleaf:
+    cache: false
+
+logging:
+  level:
+    com.site.blog.my.core.dao: debug

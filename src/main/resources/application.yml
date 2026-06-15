@@ -1,0 +1,22 @@
+# ===================================================================
+# my-blog 基础配置（所有环境共享）
+# 具体环境配置见 application-{dev|test|prod}.yml
+# spring.profiles.active 由 Maven profile 通过 @profiles.active@ 注入
+# ===================================================================
+server:
+  port: 28083
+
+spring:
+  application:
+    name: my-blog
+  profiles:
+    active: @profiles.active@
+  thymeleaf:
+    encoding: UTF-8
+    mode: HTML
+    prefix: classpath:/templates/
+    suffix: .html
+
+# MyBatis Mapper 文件位置
+mybatis:
+  mapper-locations: classpath:mapper/*Mapper.xml

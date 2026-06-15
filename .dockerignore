@@ -1,0 +1,37 @@
+# 构建产物与本地工具目录
+target/
+**/target/
+build/
+dist/
+
+# 版本控制与 CI 元数据
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# IDE / 编辑器
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# 文档、截图与数据库脚本（构建镜像不需要，docker-compose 在运行时挂载 SQL）
+*.md
+static-files/
+
+# 运行期与敏感文件
+logs/
+*.log
+.env
+.env.*
+!.env.example
+
+# Docker 自身
+Dockerfile
+docker-compose.yml
+.dockerignore

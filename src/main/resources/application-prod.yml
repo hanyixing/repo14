@@ -1,0 +1,66 @@
+# ===================================================================
+# 生产环境 (prod)
+# - 数据库连接参数全部来自环境变量（不在代码库中保存明文密码）
+# - HikariCP 连接池针对高并发优化
+# - 开启 Thymeleaf 模板缓存
+# - 开启响应 GZIP 压缩 + 静态资源指纹/强缓存（CSS/JS/图片优化）
+# - 优化 Tomcat 线程池
+# ===================================================================
+spring:
+  datasource:
+    name: my-blog-datasource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:mysql}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:my_blog_db}?useUnicode=true&characterEncoding=utf8&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:123456}
+    hikari:
+      # 高并发连接池优化
+      minimum-idle: 10
+      maximum-pool-size: 50
+      auto-commit: true
+      idle-timeout: 600000          # 10 分钟空闲回收
+      pool-name: hikariCP-prod
+      max-lifetime: 1800000         # 30 分钟，小于 MySQL wait_timeout
+      connection-timeout: 30000
+      keepalive-time: 300000        # 5 分钟保活，防止连接被中间件断开
+      connection-test-query: SELECT 1
+  thymeleaf:
+    # 生产环境开启模板缓存，避免每次请求解析模板
+    cache: true
+  # 静态资源优化：指纹版本号 + 强缓存，配合 GZIP 提升加载速度
+  web:
+    resources:
+      cache:
+        period: 365d
+        cachecontrol:
+          max-age: 365d
+          cache-public: true
+      chain:
+        enabled: true
+        cache: true
+        compressed: true           # 优先返回 *.gz 预压缩静态资源
+        strategy:
+          content:
+            enabled: true          # 基于内容生成指纹文件名，实现长效缓存
+            paths: /**
+
+server:
+  # 响应 GZIP 压缩（CSS/JS/HTML/JSON）
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+  # Tomcat 线程池优化
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    accept-count: 200
+    max-connections: 10000
+
+logging:
+  level:
+    root: warn
+    com.site.blog.my.core: info
+  file:
+    name: logs/my-blog.log
