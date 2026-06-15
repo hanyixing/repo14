@@ -1,0 +1,15 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.git/
+.gitignore
+.github/
+.idea/
+*.iws
+*.iml
+*.ipr
+*.md
+static-files/
+.claude/
+.settings/
+.classpath
+.project

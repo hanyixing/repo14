@@ -1,0 +1,34 @@
+# ============================================================
+# Common configuration shared across all environments
+# Profile-specific overrides: application-{profile}.yml
+# ============================================================
+
+server:
+  port: 28083
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+  datasource:
+    name: my-blog-datasource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      auto-commit: true
+      connection-test-query: SELECT 1
+  session:
+    store-type: none
+
+mybatis:
+  mapper-locations: classpath:mapper/*Mapper.xml
+
+logging:
+  level:
+    root: INFO
+    com.site.blog.my.core: INFO

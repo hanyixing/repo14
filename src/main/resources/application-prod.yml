@@ -1,0 +1,57 @@
+# ============================================================
+# Production environment configuration
+# Activate with: --spring.profiles.active=prod
+# Credentials MUST be provided via environment variables:
+#   DB_URL, DB_USERNAME, DB_PASSWORD
+# ============================================================
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://mysql:3306/my_blog_db?useUnicode=true&characterEncoding=utf8&autoReconnect=true&useSSL=false&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: hikariCP-prod
+      minimum-idle: 10
+      maximum-pool-size: 30
+      idle-timeout: 60000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      leak-detection-threshold: 60000
+      validation-timeout: 5000
+  thymeleaf:
+    cache: true
+    check-template-location: true
+
+server:
+  port: 28083
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 20
+    accept-count: 100
+    max-connections: 8192
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/css,text/javascript,application/javascript,application/json,image/svg+xml
+
+# Static resource caching (1 year for versioned assets)
+  resources:
+    cache:
+      cachecontrol:
+        max-age: 365d
+        cache-public: true
+
+logging:
+  level:
+    root: WARN
+    com.site.blog.my.core: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+  file:
+    name: /var/log/my-blog/app.log
+  logback:
+    rollingpolicy:
+      max-file-size: 50MB
+      max-history: 30
+      total-size-cap: 1GB

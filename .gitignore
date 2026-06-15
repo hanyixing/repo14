@@ -1,6 +1,19 @@
-/target/
+# ============================================================
+# .gitignore for my-blog
+# ============================================================
+
+# ---- Build output ----
+target/
 !.mvn/wrapper/maven-wrapper.jar
 
+# ---- Environment & Secrets ----
+.env
+application-local.yml
+application-local.properties
+**/application-prod-local.yml
+**/application-prod-local.properties
+
+# ---- IDE ----
 ### STS ###
 .apt_generated
 .classpath
@@ -23,3 +36,28 @@
 /dist/
 /nbdist/
 /.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---- Logs ----
+*.log
+/logs/
+/var/log/
+
+# ---- Runtime ----
+*.pid
+*.seed
+*.pid.lock
+backup/
+
+# ---- Claude Code ----
+.claude/
+
+# ---- Docker ----
+docker-compose.override.yml
